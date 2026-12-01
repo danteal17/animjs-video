@@ -4,6 +4,16 @@ color: #666;
 padding: 0px;
 }
 
+.box {
+      width: 60px;
+      height: 60px;
+      background-color: #a6e3a1;
+      border-radius: 8px;
+      opacity: 0.5;
+      
+}
+
+
 .svg {
 left:220px;
 top:55px;
@@ -38,11 +48,10 @@ margin: 5px 0;
 }
 
 p {
-display: flex;
-flex-flow: row wrap;
-justify-content: center;
-margin: 5px 0;
-}	
+  margin: 0;
+  display:inline;
+  /* float:left; */
+ }
 
 .columns {
 display: flex;
@@ -58,8 +67,8 @@ margin: 2px;
 padding: 0px;
 &:first-child { margin-left: 0; }
 &:last-child { margin-right: 0; }
-max-width:600px;
-height:300px;
+max-width:800px;
+height:1000px;
 
 }
 

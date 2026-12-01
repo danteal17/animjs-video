@@ -1,12 +1,19 @@
+const execFile = require('child_process').execFile;
+const getFFmpegPath = require('./ffmpegPath.js');
+
 exports.toPalette = async() => {
 	
 return new Promise(function(resolve, reject) {
-		
-var exec = require('child_process').exec;
 
-var cmd = process.cwd()+'/ffmpeg/ffmpeg -i ./public/output/animation.mp4 -filter_complex "[0:v] palettegen" -preset veryfast ./public/output/palette.png';
+const args = [
+'-y',
+'-i', './public/output/animation.mp4',
+'-filter_complex', '[0:v] palettegen',
+'-preset', 'veryfast',
+'./public/output/palette.png'
+];
 
-exec(cmd, function(err, stdout, stderr) {
+execFile(getFFmpegPath(), args, { maxBuffer: 10 * 1024 * 1024 }, function(err) {
 
 if (err)
 reject(err);

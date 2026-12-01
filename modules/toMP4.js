@@ -1,4 +1,5 @@
 const timecut = require('timecut');
+const getFFmpegPath = require('./ffmpegPath.js');
 
 exports.toMP4 = async(data) => {
 	
@@ -21,10 +22,10 @@ fps: 30,
 launchArguments: ['--no-sandbox', '--disable-setuid-sandbox'],
 duration: data.duration,       
 output: './public/output/animation.mp4',
-ffmpegPath: process.cwd()+'/ffmpeg/ffmpeg'
+ffmpegPath: getFFmpegPath()
 }).then(function () {
 resolve('success');
-});	
+}).catch(reject);
 
 });
 
