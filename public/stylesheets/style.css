@@ -1,7 +1,8 @@
 body { 
-font-family: 'Open Sans', sans-serif;
+font-family: Arial, Helvetica, sans-serif;
 color: #666;
 padding: 0px;
+white-space: pre;
 }
 
 .box {
@@ -47,12 +48,33 @@ justify-content: center;
 margin: 5px 0;
 }
 
-p {
+/* p {
   margin: 0;
   display:inline;
-  /* float:left; */
- }
+  
+ } */
+.char-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50% 1rem;
+}
 
+.face {
+  position: absolute;
+  left: 0;
+}
+
+.face-bottom {
+  top: 100%;
+  transform-origin: 50% 0%;
+  transform: rotateX(90deg);
+}
+
+.face-top {
+  bottom: 100%;
+  transform-origin: 50% 100%;
+  transform: rotateX(-90deg);
+}
 .columns {
 display: flex;
 flex-flow: row wrap;
@@ -149,3 +171,38 @@ margin: 0 0 5px 0;
 .button:-webkit-details-marker {
   display: none;
 }
+
+.vs-code-block {
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: pre;
+  
+}
+.vs-code-block {
+  tab-size: 4;
+  -moz-tab-size: 4;
+  white-space: pre;
+}
+
+.vs-tab {
+  display: inline-block;
+}
+/* Syntax Tokens */
+.vs-keyword  { color: #569cd6; } /* const, let, function, true, false */
+.vs-control  { color: #c586c0; } /* return, if, else, for, while, import, export */
+.vs-string   { color: #ce9178; } /* 'strings', "strings", `templates` */
+.vs-number   { color: #b5cea8; } /* 123, 0.5 */
+.vs-comment  { color: #6a9955; } /* // comments */
+.vs-function { color: #dcdcaa; } /* anime(), easeInOutQuad() */
+.vs-property { color: #9cdcfe; } /* targets, translateX, duration */
+
+/* VS Bracket Pair Colorization (by nesting depth) */
+.vs-bracket-0 { color: #ffd700; } /* Gold */
+.vs-bracket-1 { color: #da70d6; } /* Orchid/Purple */
+.vs-bracket-2 { color: #179fff; } /* Deep Sky Blue */

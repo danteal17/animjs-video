@@ -3,12 +3,11 @@
   <body style="margin:0px">
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <link href="https://fonts.googleapis.com/css?family=Graduate:300,400,700" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Graduate:300,400,700" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js"></script>
+    <script src="../javascripts/anime.umd.min.js"></script>
     <div class="container">
 
-<div class="svg" style="transform: scale(1); opacity: 1;">
+<div class="svg">
 
 <!--?xml version="1.0" encoding="utf-8"?-->
 <!-- Generator: Adobe Illustrator 19.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
@@ -39,36 +38,77 @@
 
 </div>
 
-<div class="company" style="transform: translateX(0px); opacity: 1;">Company Name</div>
-<div class="slogan" style="transform: translateY(0px); opacity: 1;">Company Slogan</div>
-
+<div class="company">Company Name</div>
+<div class="slogan">Company Slogan</div>
+<div class="large centered row">
+    <p class="text-xl">Custom HTML template.</p>
+</div>
 </div>
     <script>
       window.addEventListener("DOMContentLoaded", () => {
-        let timeline = anime.timeline({ loop: false, autoplay: true });
-        function initiate() {	
-	
-timeline.add({
-    targets: '.svg',
-    scale: [0, 1],
-    opacity: [0,1],
-    easing: 'easeOutExpo',
-    duration: 1500,
-    endDelay: 0
-}).add({
-    targets: '.company',
-	"translateX": [-150, 0],
-    opacity: [0,1],
-    duration: 2000,
-    endDelay: 0
-}).add({
-    targets: '.slogan',
-	"translateY": [50, 0],
-    opacity: [0,1],
-    duration: 1000,
-    endDelay: 0
-})
+        const { createTimeline } = anime;
+        function initiate() {
+clear()
+createBox(5)
 
+createText("Suscribete")
+
+//sube y loop
+const { chars } = splitText('.text', {
+  chars: {
+    wrap: 'clip',
+    clone: 'bottom'
+  },
+});
+
+
+return createTimeline()
+.add(chars, animationAddTest(), stagger(50, { from: 'start' }));
+
+
+//3d loop up (tiene un loop raro cuando empieza)
+// splitText('.text', {
+//   chars: `<span class="char-3d word-{i}">
+//     <em class="face face-top">{value}</em>
+//     <em class="face-front">{value}</em>
+//     <em class="face face-bottom">{value}</em>
+//   </span>`,
+// });
+
+// const charsStagger = stagger(100, { from: 'start' });
+
+// return createTimeline({ defaults: { ease: 'linear', loop: true, duration: 1000, loopDelay: 10, }})
+// .add('.char-3d', { rotateX: -90 }, charsStagger)
+// .add('.char-3d .face-top', { opacity: [.5, 0] }, charsStagger)
+// .add('.char-3d .face-front', { opacity: [1, .5] }, charsStagger)
+// .add('.char-3d .face-bottom', { opacity: [.5, 1] }, charsStagger);
+
+
+
+// 	return createTimeline({
+// loop: false,
+// autoplay: true
+// })
+// .add({
+//     targets: '.svg',
+//     scale: [0, 1],
+//     opacity: [0,1],
+//     ease: 'outExpo',
+//     duration: 1500,
+//     endDelay: 0
+// }).add({
+//     targets: '.company',
+// 	"translateX": [-150, 0],
+//     opacity: [0,1],
+//     duration: 2000,
+//     endDelay: 0
+// }).add({
+//     targets: '.slogan',
+// 	"translateY": [50, 0],
+//     opacity: [0,1],
+//     duration: 1000,
+//     endDelay: 0
+// })
 } initiate();
       });
     </script>

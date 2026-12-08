@@ -9,13 +9,12 @@ let html = `
   <body style="margin:0px">
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <link href="https://fonts.googleapis.com/css?family=Graduate:300,400,700" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Graduate:300,400,700" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js"></script>
+    <script src="../javascripts/anime.umd.min.js"></script>
     ${data.html}
     <script>
       window.addEventListener("DOMContentLoaded", () => {
-        let timeline = anime.timeline({ loop: false, autoplay: true });
+        const { createTimeline } = anime;
         ${data.animation} initiate();
       });
     </script>

@@ -21,4 +21,4 @@ Then open http://localhost:3000 and click **Convert**. The generated files are w
 FFMPEG_BIN=/usr/bin/ffmpeg npm start
 ```
 
-The conversion needs internet access because the generated page loads anime.js and Google Fonts from CDNs.
+anime.js v4.5.0 is vendored locally in `public/javascripts/anime.umd.min.js` and is used by both the live page and the generated page. Internet access is only needed to load Google Fonts.
